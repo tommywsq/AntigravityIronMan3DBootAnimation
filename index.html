@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ANTIGRAVITY · J.A.R.V.I.S. BOOT</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #010308; cursor: none; user-select: none; }
+  #stage, #stage canvas, #hud { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud { pointer-events: none; filter: drop-shadow(0 0 3px rgba(90, 230, 255, 0.85)) drop-shadow(0 0 10px rgba(40, 180, 255, 0.35)); }
+  #gate {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column;
+    background: radial-gradient(circle at 50% 50%, rgba(20, 70, 100, 0.35), rgba(0, 0, 0, 0.92) 60%);
+    color: #8ff0ff; font-family: Bahnschrift, "Segoe UI", sans-serif; letter-spacing: 0.5em; cursor: pointer; z-index: 10;
+  }
+  #gate.show { display: flex; }
+  #gate.hide { display: none !important; }
+  #gate .ring {
+    width: 120px; height: 120px; border-radius: 50%; margin-bottom: 36px;
+    border: 2px solid rgba(120, 240, 255, 0.8);
+    box-shadow: 0 0 30px rgba(80, 220, 255, 0.8), inset 0 0 30px rgba(80, 220, 255, 0.6);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  #gate .t1 { font-size: 22px; text-shadow: 0 0 12px rgba(80, 220, 255, 0.9); }
+  #gate .t2 { margin-top: 14px; font-size: 12px; opacity: 0.6; letter-spacing: 0.3em; }
+  @keyframes pulse { 0%, 100% { transform: scale(0.92); opacity: 0.7; } 50% { transform: scale(1.05); opacity: 1; } }
+  #replay {
+    position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); opacity: 0; transition: opacity 0.6s;
+    color: rgba(140, 240, 255, 0.7); font: 13px Bahnschrift, "Segoe UI", sans-serif; letter-spacing: 0.4em; z-index: 5;
+  }
+  #replay.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+  <canvas id="hud"></canvas>
+  <div id="gate">
+    <div class="ring"></div>
+    <div class="t1">CLICK TO ENGAGE</div>
+    <div class="t2">点击启动 · 播放中按 ESC / 双击 跳过</div>
+  </div>
+  <div id="replay">按 R 重播 · PRESS R TO REPLAY</div>
+  <script src="dist/bootanim.js"></script>
+</body>
+</html>

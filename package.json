@@ -1,0 +1,26 @@
+﻿{
+    "name":  "agy-ironman-boot",
+    "version":  "1.0.0",
+    "description":  "Iron Man / J.A.R.V.I.S. 3D WebGL boot animation and seamless dual-monitor launcher for Antigravity",
+    "main":  "index.js",
+    "scripts":  {
+                    "build":  "esbuild src/main.js --bundle --minify --format=iife --target=chrome110 --outfile=dist/bootanim.js",
+                    "shots":  "powershell -ExecutionPolicy Bypass -File tools/shots.ps1"
+                },
+    "keywords":  [
+                     "antigravity",
+                     "iron-man",
+                     "jarvis",
+                     "threejs",
+                     "webgl",
+                     "boot-animation",
+                     "3d"
+                 ],
+    "author":  "",
+    "license":  "MIT",
+    "type":  "commonjs",
+    "devDependencies":  {
+                            "esbuild":  "^0.28.2",
+                            "three":  "^0.187.0"
+                        }
+}

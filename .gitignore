@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# User-specific shortcut backup created by install.ps1
+launcher/shortcut-backup/
+
+# Local debug screenshots & generated exports
+shots/
+video/
+release/
+*.zip
+*.mp4
+*.wav
+
+# OS files
+.DS_Store
+Thumbs.db
